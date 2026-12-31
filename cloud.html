@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fretwave · 雲端轉檔</title><link rel="icon" href="/studio/logo.svg">
+<style>
+*{box-sizing:border-box}body{background:#f5f6fb;margin:0;color:#19203b;font:16px/1.6 system-ui,"Microsoft JhengHei",sans-serif}a,button{color:#4244c9;font-weight:620;text-decoration:none;cursor:pointer}a:hover,button:hover{filter:brightness(.91);text-decoration:underline}a:focus-visible,button:focus-visible{outline:3px solid #9395ff;outline-offset:3px}button,input{font:inherit}button{border:0;background:transparent;padding:4px;font-weight:620}button:disabled{opacity:.55;cursor:wait}header{background:white;border-bottom:1px solid #e1e4ef}nav,main{margin:auto;width:min(92%,900px)}nav,.line,.brand,.field,.actions,.sample,.file{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:76px}.brand{font-size:24px;font-weight:750;letter-spacing:-1px;gap:9px}nav a{font-size:15px}.brand img{width:37px}
+main{padding:clamp(32px,7vh,72px) 0}.panel{background:white;border-radius:22px;box-shadow:0 12px 30px #25295009;overflow:hidden;border:1px solid #e3e7f0}.hero{padding:40px;background:linear-gradient(90deg,#11152b 0%,#15172bf5 33%,#17172f94 57%,#12142708),url(/studio/guitar.jpg) center 47%/cover;color:white}.hero small{color:#d1d3ff;letter-spacing:.12em;font-weight:600;font-size:14px}.hero h1{font-size:clamp(32px,5vw,46px);letter-spacing:-1.5px;line-height:1.25;margin:8px 0}.hero p{color:#f1f1fa;margin:0}
+.work{padding:32px 40px}.field{border:1px solid #c5cbe0;border-radius:10px;padding:0 12px;min-height:55px;flex:1;min-width:0}.field:focus-within{outline:3px solid #5155ff1a;border-color:#5455d6}.field input{width:100%;min-width:0;outline:none;border:none;background:none}.field svg{flex:none}.field button{flex:none;font-size:14px}.line{margin:8px 0 13px}.btn{border-radius:10px;background:#5054ed;color:white;min-height:55px;padding:14px 24px;display:inline-flex;align-items:center;justify-content:center}.btn:hover{text-decoration:none}.light{background:#ebedff;color:#3d42b7}small,label,footer{font-size:14px;color:#545d76}label[for=link]{font-weight:670;font-size:16px;color:#19203b}#right{accent-color:#5054ed;width:16px;height:16px;margin:0 7px 0 0;vertical-align:-3px}
+.sample{margin:22px 0 0;padding:20px 0 0;border-top:1px solid #e6e8f2}.sample strong,.sample small{display:block}.sample button{font-size:15px;flex:none}.sample img{width:66px;height:49px;object-fit:cover;border-radius:7px}.file{justify-content:flex-start}#status{padding:18px;background:#f4f5ff;border-radius:12px;overflow-wrap:anywhere;margin-top:18px}progress{display:block;width:100%;accent-color:#5054ed;margin:13px 0;height:12px}.actions{justify-content:flex-start;flex-wrap:wrap;margin-top:13px}.actions .btn{min-height:44px;padding:10px 18px}footer{margin:18px 4px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}#error{color:#a02436;margin-top:12px}#error:empty,[hidden]{display:none!important}
+@media(max-width:650px){.hero,.work{padding:22px}.line{align-items:stretch;flex-direction:column}.hero p{max-width:16em}.hero{background-position:64% center;background-image:linear-gradient(90deg,#11152bf5,#17192c80),url(/studio/guitar.jpg)}.sample img{display:none}.sample{align-items:start;flex-direction:column}.sample button{padding:0}.brand{font-size:21px}.brand img{width:30px}.actions .btn{flex:1;padding:11px;white-space:nowrap}nav{height:63px}main{padding:22px 0}.field{gap:7px;padding:0 8px}.field input{font-size:16px}nav a{font-size:14px}}
+</style></head><body>
+<header><nav><div class="brand"><img alt="" src="/studio/logo.svg">Fretwave</div><a href="/studio/">開啟抓譜工作室</a></nav></header>
+<main><div class="panel">
+<div class="hero"><small>雲端試用版</small><h1>YouTube 轉 MP4</h1><p>貼上演奏影片連結，轉好後可下載或直接抓譜。</p></div>
+<div class="work">
+<form id="form">
+<label for="link">YouTube 影片或 Shorts 連結</label>
+<div class="line"><div class="field">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#5157ca" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 .1l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.1l-4 4a5 5 0 0 0 7 7l2-2"/></svg>
+<input id="link" inputmode="url" maxlength="4096" placeholder="https://youtu.be/…" required spellcheck="false" autocomplete="off"><button type="button" id="paste">貼上</button></div><button class="btn" id="go">轉成 MP4</button></div>
+<label><input id="right" type="checkbox" required>這是我的影片，或我已取得下載及轉檔許可。</label>
+</form>
+<div role="alert" id="error"></div>
+<section id="status" hidden><strong id="title"></strong><div id="msg" role="status"></div><progress id="bar" max="100"></progress><small id="meta"></small>
+<div class="actions"><a id="download" class="btn light" download>下載 MP4</a><a class="btn" id="tab" href="/studio/">直接抓譜</a><button id="remove">取消轉檔</button></div>
+</section>
+<div class="sample"><div class="file"><img src="/studio/guitar.jpg" alt=""><div><strong>指彈練習範例</strong><small>9 秒合成音訊，使用內建影片試轉。</small></div></div><button id="demo">試轉範例影片</button></div>
+</div></div>
+<footer><span>單支公開影片 · 最長 6 分鐘 · 250 MB 以內</span><span>檔案於轉檔完成 15 分鐘後清除</span></footer></main>
+<script>
+const $=id=>document.getElementById(id),key='fw-job';
+let id=sessionStorage.getItem(key),timer,serial=0;
+const fail=t=>$('error').textContent=t;
+const lock=b=>{for(const x of ['go','paste','link','right','demo'])$(x).disabled=b};
+async function api(path,opts={}){
+ const res=await fetch(path,{...opts,headers:{'Content-Type':'application/json','X-Fretwave':'1'}});
+ const data=await res.json();
+ if(!res.ok){const e=Error(data.error||'請再試一次。');e.code=res.status;throw e}
+ return data
+}
+function reset(){
+ clearTimeout(timer);serial++;id=null;sessionStorage.removeItem(key);lock(false);$('status').hidden=false;$('remove').hidden=false;
+ $('tab').hidden=$('download').hidden=$('bar').hidden=true;$('title').textContent=$('msg').textContent=$('meta').textContent='';
+}
+function render(d){
+ const busy=d.status==='working',done=d.status==='done';
+ lock(busy);$('status').hidden=false;
+ $('title').textContent=d.title||'雲端轉檔';
+ $('msg').textContent=d.message+(busy&&d.progress!=null?'　'+Math.round(d.progress)+'%':'');
+ $('bar').hidden=!busy;
+ if(d.progress==null)$('bar').removeAttribute('value');else $('bar').value=d.progress;
+ $('download').hidden=$('tab').hidden=!done;
+ $('remove').textContent=busy?'取消轉檔':done?'刪除檔案':'關閉';
+ if(done){
+  $('download').href='/jobs/'+id+'/file';
+  $('tab').href='/studio/#'+id;
+  $('meta').textContent=(d.size/1e6).toFixed(1)+' MB · H.264 / AAC · '+new Date(d.expires*1000).toLocaleTimeString('zh-TW',{hour12:false})+' 到期';
+  timer=setTimeout(()=>poll(serial),Math.max(1000,d.expires*1000-Date.now()+1000))
+ }else if(busy)timer=setTimeout(()=>poll(serial),850);
+}
+async function poll(n){
+ try{const d=await api('/jobs/'+id);if(n===serial){fail('');render(d)}}
+ catch(e){if(n!==serial)return;if(e.code===404){reset();$('status').hidden=true;fail(e.message)}else{fail('連線中斷，3 秒後重試。');timer=setTimeout(()=>poll(n),3000)}}
+}
+async function start(payload){
+ clearTimeout(timer);lock(true);fail('');const n=++serial;
+ try{
+  const d=await api('/jobs',{method:'POST',body:JSON.stringify(payload)});
+  if(n!==serial)return;
+  reset();id=d.id;sessionStorage.setItem(key,id);render(d)
+ }catch(e){lock(false);fail(e.code?e.message:'無法連上伺服器，請稍後重試。')}
+}
+$('form').onsubmit=e=>{e.preventDefault();start({url:$('link').value,authorized:$('right').checked})};
+$('demo').onclick=()=>start({demo:true});
+$('paste').onclick=async()=>{try{$('link').value=await navigator.clipboard.readText();fail('')}catch{$('link').focus();fail('請在輸入框貼上網址。')}};
+$('remove').onclick=async()=>{
+ clearTimeout(timer);serial++;
+ try{await api('/jobs/'+id,{method:'DELETE'})}catch(e){if(e.code!==404){fail('暫時無法取消，請再試。');return}}
+ reset();$('status').hidden=true;fail('')
+};
+if(id){lock(true);poll(serial)}
+window.onpageshow=e=>{if(e.persisted&&id){clearTimeout(timer);poll(++serial)}};
+</script></body></html>

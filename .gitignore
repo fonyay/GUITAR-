@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+.venv/
+.jobs/
+.cloud-deps/
+node_modules/
+*.zip
+*.wav
+*.mp4
+*.webm
+*.pdf
+*.log
+*.pem
+*.key
+.DS_Store
